@@ -1,6 +1,6 @@
 services:
   spire-agent:
-    image: ghcr.io/spiffe/spire-agent:1.14.1
+    image: ghcr.io/spiffe/spire-agent:1.16.0
     restart: on-failure
     depends_on:
       - spire-server-1
