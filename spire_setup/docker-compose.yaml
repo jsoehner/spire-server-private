@@ -20,7 +20,7 @@ services:
         ipv4_address: 172.28.0.13
 
   spire-server-1:
-    image: ghcr.io/spiffe/spire-server:1.14.1
+    image: ghcr.io/spiffe/spire-server:1.16.0
     volumes:
       - ./server1/server.conf:/opt/spire/conf/server/server.conf:ro
       - ./persistence/server1:/run/spire
@@ -34,7 +34,7 @@ services:
         ipv4_address: 172.28.0.11
 
   spire-server-2:
-    image: ghcr.io/spiffe/spire-server:1.14.1
+    image: ghcr.io/spiffe/spire-server:1.16.0
     volumes:
       - ./server2/server.conf:/opt/spire/conf/server/server.conf:ro
       - ./persistence/server2:/run/spire
