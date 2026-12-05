@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (5 Crypto Primitive(s) Inventoried across PKI/Certificate (14), Shell (10)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **100.0%** (2 of 2 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **100.0%** | 🟢 HIGH (0 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **66.7%** (2 of 3 dependencies cataloged) | 🟡 MEDIUM (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **75.0%** | 🟡 MEDIUM (1 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -31,14 +31,22 @@
 |---|---|---|---|---|
 | **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / signature | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`pki.sh:26`<br><sub><code>ALGO="rsa" # rsa\|ec</code></sub><br><br>`pki.sh:94`<br><sub><code>[[ "${ALGO}" == "rsa" \|\| "${ALGO}" == "ec" ]] \|\| die "--algo must be rsa or ec"</code></sub><br><br>`pki.sh:119`<br><sub><code>if [[ "${ALGO}" == "rsa" ]]; then</code></sub><br><br>`pki.sh:120`<br><sub><code>openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:"${RSA_BITS}" -out "${out}"</code></sub> |
 | **`ECDSA-P256`**<br><sub>ECDSA-P256</sub> | algorithm / signature | secp256r1 | **ML-DSA-65 / Dilithium (FIPS 204)** | First-Party Code (SAST/AST)<br>`pki.sh:28`<br><sub><code>EC_CURVE="prime256v1"</code></sub> |
-| **`Cryptographic-Key-Material`**<br><sub>Cryptographic-Key-Material</sub> | related-crypto-material / key-material | Asymmetric/KMS-Key | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`spire_setup/upstream/intermediate.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub><br><br>`spire_setup/pki/intermediate-spire-demo/private/intermediate.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub><br><br>`spire_setup/pki/root-spire-demo/private/ca.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub> |
+| **`Cryptographic-Key-Material`**<br><sub>Cryptographic-Key-Material</sub> | related-crypto-material / key-material | Asymmetric/KMS-Key | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`spire_setup/pki/intermediate-spire-demo/private/intermediate.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub><br><br>`spire_setup/pki/root-spire-demo/private/ca.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub><br><br>`spire_setup/upstream/intermediate.key.pem:1`<br><sub><code>[PEM/PKI Header Detected]</code></sub> |
 
 ### 🔒 Classical Symmetric & Digest Assets
 
 | Component Name | Primitive | Key Length | Quantum Resistance Assessment | Provenance / Location(s) |
 |---|---|---|---|---|
 | `SHA-256` | hash | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`pki.sh:152`<br>`pki.sh:167`<br>`pki.sh:218`<br>`pki.sh:253`<br>`pki.sh:258` |
-| `X.509-Certificate` | certificate | X.509 | Review key length for Grover resistance | First-Party Code (SAST/AST)<br>`spire_setup/upstream/intermediate.cert.pem:1`<br>`spire_setup/upstream/chain.pem:1`<br>`spire_setup/upstream/chain.pem:35`<br>`spire_setup/upstream/root.cert.pem:1`<br>`spire_setup/agent/bootstrap.crt:1`<br>`spire_setup/agent/bootstrap.crt:35`<br>`spire_setup/pki/intermediate-spire-demo/certs/intermediate.cert.pem:1`<br>`spire_setup/pki/intermediate-spire-demo/certs/chain.pem:1`<br>`spire_setup/pki/intermediate-spire-demo/certs/chain.pem:35`<br>`spire_setup/pki/root-spire-demo/certs/ca.cert.pem:1`<br>`spire_setup/pki/root-spire-demo/newcerts/1000.pem:1` |
+| `X.509-Certificate` | certificate | X.509 | Review key length for Grover resistance | First-Party Code (SAST/AST)<br>`spire_setup/pki/intermediate-spire-demo/certs/chain.pem:1`<br>`spire_setup/pki/intermediate-spire-demo/certs/chain.pem:35`<br>`spire_setup/pki/intermediate-spire-demo/certs/intermediate.cert.pem:1`<br>`spire_setup/pki/root-spire-demo/certs/ca.cert.pem:1`<br>`spire_setup/pki/root-spire-demo/newcerts/1000.pem:1`<br>`spire_setup/agent/bootstrap.crt:1`<br>`spire_setup/agent/bootstrap.crt:35`<br>`spire_setup/upstream/root.cert.pem:1`<br>`spire_setup/upstream/chain.pem:1`<br>`spire_setup/upstream/chain.pem:35`<br>`spire_setup/upstream/intermediate.cert.pem:1` |
+
+### ⚠️ Unassimilated Third-Party Binaries & Cryptographic Blind Spots
+
+> ℹ️ *The following third-party dependencies do not have verified upstream CBOM attestations in the catalog. They lower the audit confidence score until explicit CBOMs or attestations are published.* 
+
+| Dependency Name | Version | Package URL (purl) | Status |
+|---|---|---|---|
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 
 ### ⚛️ Post-Quantum Cryptography (PQC) Modernization Roadmap
 
